@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pay Tracker</title>
+  <meta name="description" content="Log your paychecks and see monthly net pay. Your data stays in your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Pay Tracker</h1>
+      <p class="tagline">Log a paycheck, see your monthly net pay. Your data never leaves this browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="stat-label">Paychecks</span><span class="stat-value" id="stat-count">0</span></div>
+      <div class="stat"><span class="stat-label">Total net pay</span><span class="stat-value" id="stat-net">$0.00</span></div>
+      <div class="stat"><span class="stat-label">Average net per paycheck</span><span class="stat-value" id="stat-avg">$0.00</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Add a paycheck</h2>
+      <form id="pay-form" novalidate>
+        <div class="fields">
+          <label>Pay date<input type="date" name="date" required></label>
+          <label>Hours<input type="number" name="hours" min="0" step="0.25" inputmode="decimal" placeholder="80" required></label>
+          <label>Hourly rate ($)<input type="number" name="rate" min="0" step="0.01" inputmode="decimal" placeholder="32.50" required></label>
+          <label>Deductions ($)<input type="number" name="deductions" min="0" step="0.01" inputmode="decimal" placeholder="520" value="0" required></label>
+        </div>
+        <p class="preview" id="preview" aria-live="polite"></p>
+        <ul class="errors" id="errors" role="alert"></ul>
+        <div class="actions">
+          <button type="submit" class="primary">Add paycheck</button>
+          <button type="button" id="load-sample">Load sample data</button>
+          <button type="button" id="clear-all" class="danger">Clear all</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="month-title">
+      <h2 id="month-title">Monthly totals</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Month</th><th scope="col" class="num">Paychecks</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Deductions</th><th scope="col" class="num">Net</th></tr></thead>
+          <tbody id="month-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <h2 id="list-title">Paychecks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col" class="num">Hours</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Deductions</th><th scope="col" class="num">Net</th><th scope="col">Status</th></tr></thead>
+          <tbody id="pay-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Built by a human-agent team: a product owner plus planner, builder, reviewer and deployer agents.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
