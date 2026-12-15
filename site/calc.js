@@ -79,3 +79,15 @@ export function sampleData() {
     { date: "2026-11-28", hours: 84, rate: 34, deductions: 570 },
   ].map(computePaycheck);
 }
+
+/**
+ * Returns a new array without `target`, matched by object identity (not by
+ * value or display position), so the exact record the user picked is removed
+ * even when the list is shown sorted or holds look-alike paychecks.
+ * The input array is not changed. If `target` is not found, a copy is returned.
+ */
+export function removePaycheck(paychecks, target) {
+  const i = paychecks.indexOf(target);
+  if (i === -1) return [...paychecks];
+  return [...paychecks.slice(0, i), ...paychecks.slice(i + 1)];
+}

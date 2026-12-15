@@ -10,9 +10,11 @@ One shared task list. The planner adds cards, the product owner approves them, t
 - **PT-4 Sample data.** A button loads made-up paychecks for demos.
 - **PT-5 Deploy to GitHub Pages.** Tests run on every push; `main` deploys automatically.
 
-## Ready (approved, for live demo)
-- **PT-6 Delete a paycheck.**
+## In review
+- **PT-6 Delete a paycheck.** (built, awaiting reviewer)
   - AC: each row has a Delete button with a confirmation; totals update right away.
+
+## Ready (approved, for live demo)
 - **PT-7 Export to CSV.**
   - AC: a button downloads all paychecks as `paychecks.csv` with a header row.
 
@@ -20,3 +22,4 @@ One shared task list. The planner adds cards, the product owner approves them, t
 - Monthly bar chart of net pay
 - Overtime rate (1.5× after 40 hours a week)
 - Year-to-date summary card
+- add multi currency features

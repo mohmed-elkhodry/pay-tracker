@@ -7,6 +7,7 @@ import {
   monthlyTotals,
   lowPayFlags,
   sampleData,
+  removePaycheck,
 } from "../site/calc.js";
 
 test("round2 rounds to cents", () => {
@@ -52,4 +53,39 @@ test("lowPayFlags flags a paycheck more than 15% below the earlier average", () 
 
 test("lowPayFlags never flags the first paycheck", () => {
   assert.equal(lowPayFlags([computePaycheck({ date: "2026-01-01", hours: 1, rate: 1, deductions: 0 })]).size, 0);
+});
+
+test("removePaycheck removes the exact record by identity and does not mutate input", () => {
+  const data = sampleData();
+  const target = data[4];
+  const result = removePaycheck(data, target);
+  assert.equal(result.length, data.length - 1);
+  assert.ok(!result.includes(target));
+  assert.equal(data.length, 7);
+  assert.ok(data.includes(target));
+});
+
+test("removePaycheck removes only one of two identical-looking paychecks", () => {
+  const a = computePaycheck({ date: "2026-12-01", hours: 80, rate: 30, deductions: 100 });
+  const b = computePaycheck({ date: "2026-12-01", hours: 80, rate: 30, deductions: 100 });
+  const result = removePaycheck([a, b], b);
+  assert.equal(result.length, 1);
+  assert.equal(result[0], a);
+});
+
+test("removePaycheck returns an unchanged copy when the target is missing", () => {
+  const data = sampleData();
+  const other = computePaycheck({ date: "2026-12-01", hours: 1, rate: 1, deductions: 0 });
+  const result = removePaycheck(data, other);
+  assert.deepEqual(result, data);
+  assert.notEqual(result, data);
+});
+
+test("removing a paycheck updates monthly totals and low-pay flags", () => {
+  const data = sampleData();
+  const low = data.find((p) => p.date === "2026-10-31");
+  const after = removePaycheck(data, low);
+  const oct = monthlyTotals(after).find((m) => m.month === "2026-10");
+  assert.equal(oct.count, 2);
+  assert.equal(lowPayFlags(after).size, 0);
 });

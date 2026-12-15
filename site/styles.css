@@ -90,3 +90,10 @@ tr.flagged td { background: var(--warn-bg); }
 .badge.warn { background: var(--warn-ink); color: var(--card); }
 
 .foot { color: var(--muted); font-size: 0.85rem; padding-bottom: 32px; }
+
+button.row-delete { color: var(--danger); padding: 4px 12px; font-size: 0.85rem; }
+h2[tabindex="-1"]:focus { outline: none; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

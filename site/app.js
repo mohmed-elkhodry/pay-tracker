@@ -1,4 +1,4 @@
-import { validatePaycheck, computePaycheck, monthlyTotals, lowPayFlags, sampleData } from "./calc.js";
+import { validatePaycheck, computePaycheck, monthlyTotals, lowPayFlags, sampleData, removePaycheck } from "./calc.js";
 
 const STORAGE_KEY = "pay-tracker.paychecks.v1";
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -30,6 +30,27 @@ function cell(text, cls) {
   return td;
 }
 
+// The button holds a reference to the record object itself (not a row index),
+// so the right paycheck is removed even though the table is shown sorted.
+function deleteCell(p) {
+  const td = document.createElement("td");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "row-delete";
+  btn.textContent = "Delete";
+  btn.setAttribute("aria-label", `Delete paycheck from ${p.date}, net ${money.format(p.net)}`);
+  btn.addEventListener("click", () => {
+    if (!confirm(`Delete the paycheck from ${p.date} (net ${money.format(p.net)})? This cannot be undone.`)) return;
+    paychecks = removePaycheck(paychecks, p);
+    save(paychecks);
+    render();
+    // The clicked button is gone; keep keyboard focus in the list.
+    $("list-title").focus();
+  });
+  td.append(btn);
+  return td;
+}
+
 function render() {
   const sorted = [...paychecks].sort((a, b) => b.date.localeCompare(a.date));
   const flags = lowPayFlags(sorted);
@@ -44,7 +65,7 @@ function render() {
   if (sorted.length === 0) {
     const tr = document.createElement("tr");
     const td = cell("No paychecks yet. Add one above, or load sample data.", "empty");
-    td.colSpan = 7;
+    td.colSpan = 8;
     tr.append(td);
     payBody.append(tr);
   }
@@ -65,6 +86,7 @@ function render() {
       cell(money.format(p.deductions), "num"),
       cell(money.format(p.net), "num strong"),
       status,
+      deleteCell(p),
     );
     payBody.append(tr);
   });
