@@ -9,10 +9,7 @@ One shared task list. The planner adds cards, the product owner approves them, t
 - **PT-3 Low-pay alert.** Flag a paycheck whose net pay is more than 15% below the average of earlier ones.
 - **PT-4 Sample data.** A button loads made-up paychecks for demos.
 - **PT-5 Deploy to GitHub Pages.** Tests run on every push; `main` deploys automatically.
-
-## In review
-- **PT-6 Delete a paycheck.** (built, awaiting reviewer)
-  - AC: each row has a Delete button with a confirmation; totals update right away.
+- **PT-6 Delete a paycheck.** Each row has a Delete button with a confirmation; totals update right away. Released 2026-12-15.
 
 ## Ready (approved, for live demo)
 - **PT-7 Export to CSV.**
